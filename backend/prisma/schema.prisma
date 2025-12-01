@@ -1,0 +1,33 @@
+generator client {
+  provider             = "prisma-client-py"
+  interface            = "asyncio"
+  recursive_type_depth = 5
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Admin Table
+model Admin {
+  id       String @id @default(cuid())
+  username String @unique
+  password String
+}
+
+// Whitelisted Email Table
+model WhitelistedEmail {
+  id    String @id @default(cuid())
+  email String @unique
+}
+
+// Photo Table
+model Photo {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  filename    String
+  uploadedBy  String
+  createdAt   DateTime @default(now())
+}
